@@ -5,12 +5,12 @@
   "questions": [
     {
       "question": "What is T3rnel Browser?",
-      "answer": "T3rnel Browser is a browser extension that gives you DevTools-style tools — CSS inspection, full-page capture, a Markdown viewer, accessibility audits, network and console capture — and exposes 97 of them to your AI agent over MCP, against the tabs you are already signed into.",
+      "answer": "T3rnel Browser is a browser extension that gives you DevTools-style tools — CSS inspection, full-page capture, a Markdown viewer, accessibility audits, network and console capture — and exposes 107 of them to your AI agent over MCP, against the tabs you are already signed into.",
       "url": "https://browser.t3ratech.co.zw/faq.html#what-is-t3rnel-browser"
     },
     {
       "question": "Is T3rnel Browser free?",
-      "answer": "Yes. Driving the browser from an AI — navigate, click, read, type, network and console capture — is free, unlimited and needs no account. The extension's own tools need an account: a free account may use the free ones — hover CSS inspection, full-page capture, the Markdown viewer and audits — three times a month, with no end date and no trial. Pro removes the monthly limit and covers up to five signed-in browsers. Pro is a one-time purchase ($29.99 once), not a subscription, and unlocks 30 further tools plus the larger features, with no monthly limit.",
+      "answer": "Yes. Driving the browser from an AI — navigate, click, read, type, network and console capture — is free, unlimited and needs no account. The extension's own tools need an account: a free account may use the free ones — hover CSS inspection, full-page capture, the Markdown viewer and audits — three times a month, with no end date and no trial. A paid plan removes the monthly limit and covers up to five signed-in browsers. Paid plans are subscriptions (from $29.99 a month), billed monthly or annually, and unlock 30 further tools plus the larger features, with no monthly limit.",
       "url": "https://browser.t3ratech.co.zw/faq.html#is-it-free"
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "question": "Does my agent have to ask before it clicks or fills a form?",
-      "answer": "Not by default. The approval gate ships off: installing the extension and allowing AI/MCP automation is the consent. You can arm it in Settings so page-changing tools ask first (mode high) or every mutation asks (mode all). Of the 97 tools, 65 are classed low risk, 16 medium and 14 high, and 2 depend on their arguments.",
+      "answer": "Not by default. The approval gate ships off: installing the extension and allowing AI/MCP automation is the consent. You can arm it in Settings so page-changing tools ask first (mode high) or every mutation asks (mode all). Of the 107 tools, 64 are classed low risk, 25 medium and 16 high, and 2 depend on their arguments.",
       "url": "https://browser.t3ratech.co.zw/faq.html#does-the-agent-ask-before-acting"
     },
     {
@@ -40,12 +40,12 @@
     },
     {
       "question": "How many tools does it have?",
-      "answer": "97 are offered to MCP clients. The registry holds three more licence tools that stay callable from the side panel only and are refused over MCP, so a model with a stolen session cannot run them.",
+      "answer": "107 are offered to MCP clients. The registry holds five more tools that stay callable from the side panel only and are refused over MCP: three licence tools that move real licence material, so a model with a stolen session cannot run them, and two single-purpose QA helpers kept panel-side to hold the listing under the client ceiling.",
       "url": "https://browser.t3ratech.co.zw/faq.html#how-many-tools"
     },
     {
       "question": "How does Pro licensing work?",
-      "answer": "Pro is one purchase and covers up to five signed-in browsers, with no subscription. Payment goes through PayNow (Visa, Mastercard, ZimSwitch, EcoCash, OneMoney, Telecash, InnBucks, O'mari); you never share card details with us. Activating contacts the WavePay licensing service once; after that your licence is verified offline.",
+      "answer": "A paid plan is a subscription (monthly, or annual at 15% less) and covers up to five signed-in browsers. Payment goes through WavePay, which hands your purchase to the provider that suits your country, including Paynow for EcoCash, OneMoney, Telecash, InnBucks, O'mari and local cards; you never share card details with us. Activating contacts the WavePay licensing service once; after that your licence is verified offline.",
       "url": "https://browser.t3ratech.co.zw/faq.html#how-does-pro-licensing-work"
     },
     {

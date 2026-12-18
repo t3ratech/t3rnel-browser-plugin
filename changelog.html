@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 97 tools for CSS, capture and audits built in.">
+<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 107 tools for CSS, capture and audits built in.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Changelog — T3rnel Browser">
 <meta name="twitter:description" content="Release history for T3rnel Browser.">
@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){var t=null;try{t=localStorage.getItem("t3b-theme")}catch(e){}if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}})()</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧭</text></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://browser.t3ratech.co.zw/#organization","name":"T3raTech Solutions (Pvt) Ltd","url":"https://t3ratech.co.zw","sameAs":["https://t3ratech.co.zw","https://github.com/t3ratech","https://www.linkedin.com/company/144492015","https://x.com/t3ratech","https://www.facebook.com/t3ratech","https://t3rnel.gumroad.com"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://browser.t3ratech.co.zw/#organization","name":"Teratech Solutions (Pvt) Ltd","url":"https://t3ratech.co.zw","sameAs":["https://t3ratech.co.zw","https://github.com/t3ratech","https://www.linkedin.com/company/144492015","https://x.com/t3ratech","https://www.facebook.com/t3ratech","https://t3rnel.gumroad.com"]}</script>
 
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7WLKVW7W7"></script>
@@ -63,23 +63,16 @@
   <h1>Changelog</h1>
 
   <article class="release">
-    <h2>1.4.1 <span class="date">8 November 2026</span> <span class="tag">current</span></h2>
+    <h2>1.4.2 <span class="date">20 November 2026</span> <span class="tag">current</span></h2>
 
     <h3>Added</h3>
     <ul>
-      <li><strong>Sign in with Google and GitLab</strong>, beside GitHub. The setup page and the panel list exactly the providers the account service reports, each with its own logo (GitHub, GitLab, Google) instead of a letter on a purple tile.</li>
-    </ul>
-
-    <h3>Changed</h3>
-    <ul>
-      <li><strong>A Pro account is not offered Pro again.</strong> Once you are signed in and already Pro, setup no longer shows the plan cards, the Get Pro payment form, the promo code or the "Already bought Pro?" licence box; the permission choices stay, because the Pro tools need them.</li>
-      <li>The sign-in buttons are styled in the side panel and popup, not only on the setup page.</li>
+      <li><strong><code>unlimitedStorage</code> permission, to stop Pro logging you out after a restart.</strong> Your licence and account seat are bound to a device key kept in the browser's IndexedDB. Without this permission that database is ordinary evictable storage; when the disk runs low Chrome can delete it, the extension makes a new key, the account service has no seat for it and answers "not signed in", and the extension signs itself out and drops the entitlement. This was the cause of the repeated "logged out of Pro after a reboot" reports: the entitlement and account records were deleted together three times in nine days while the rest of the extension's storage survived. Chrome shows no install warning for this permission, so the update does not disable the extension for existing users. It reads nothing and sends nothing. To confirm it works, check that <code>navigator.storage.persisted()</code> and the stored device key survive a low-disk restart over the following weeks; the cause is the best fit to the evidence, not an observed eviction.</li>
     </ul>
 
     <h3>Fixed</h3>
     <ul>
-      <li><strong>GitLab sign-in</strong> no longer ends in "The requested scope is invalid, unknown, or malformed": the account service asks GitLab for the one scope its application grants and reads the signed-in user from GitLab's user endpoint, accepting only an address GitLab has confirmed.</li>
-      <li><strong>Google sign-in</strong> no longer stops at <code>redirect_uri_mismatch</code>: the account service's callback is registered on the Google client.</li>
+      <li><strong><code>browser_evaluate</code> reports your snippet's own exception.</strong> A snippet that threw was retried through <code>chrome.scripting</code>, which strict-CSP pages (Reddit, GitHub) refuse, so a plain <code>null.foo</code> came back as "Evaluating a string as JavaScript violates the Content Security Policy", and each failure also detached a healthy debugger session. The exception is now returned as itself, the snippet is not run twice, and the debugger stays attached.</li>
     </ul>
   </article>
 
@@ -127,7 +120,7 @@
 
     <h3>Added</h3>
     <ul>
-      <li>MCP Session Bridge: a free MCP server that exposes all 98 MCP tools over stdio. Install with <code>npm install -g @t3ratech/mcp-session-bridge</code>.</li>
+      <li>MCP Session Bridge: a free MCP server that exposes all 108 MCP tools over stdio. Install with <code>npm install -g @t3ratech/mcp-session-bridge</code>.</li>
       <li>PayPal as a payment option at checkout, alongside PayNow.</li>
       <li>Color picker with eyedropper, palette and history — copy any colour as hex, <code>rgb()</code>, <code>hsl()</code> or a ready <code>--custom-property</code>.</li>
       <li>Clear cache and hard-reload tools for the current origin.</li>
@@ -165,7 +158,7 @@
 </section>
 </main>
 <footer class="site">
-  <p><strong>T3rnel Browser 1.4.1</strong> — 97 tools, one extension, your pages stay on your machine.</p>
+  <p><strong>T3rnel Browser 1.4.2</strong> — 107 tools, one extension, your pages stay on your machine.</p>
   <p class="share"><button data-share type="button">Share…</button>
     <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fchangelog.html&text=Changelog%20%E2%80%94%20T3rnel%20Browser" rel="noopener">X</a> ·
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fchangelog.html" rel="noopener">Facebook</a> ·
@@ -176,7 +169,7 @@
   <nav class="social" aria-label="T3raTech elsewhere"><a href="https://t3ratech.co.zw" rel="me noopener">Website</a> · <a href="https://github.com/t3ratech" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/company/144492015" rel="me noopener">LinkedIn</a> · <a href="https://x.com/t3ratech" rel="me noopener">X</a> · <a href="https://www.facebook.com/t3ratech" rel="me noopener">Facebook</a> · <a href="https://t3rnel.gumroad.com" rel="me noopener">Gumroad</a></nav>
   <p class="launched"><a href="https://fazier.com/launches/browser.t3ratech.co.zw" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" height="26" alt="Launched on Fazier"></a></p>
   <div class="theme-switch"><span id="theme-label">Theme</span><div role="group" aria-labelledby="theme-label"><button type="button" data-theme-choice="system" aria-pressed="true">System</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div>
-  <p class="fine">© T3raTech Solutions (Pvt) Ltd 2025. All rights reserved.</p>
+  <p class="fine">© Teratech Solutions (Pvt) Ltd 2025. All rights reserved.</p>
   <p class="fine">All product names and brands are property of their respective owners. Comparisons are based on publicly documented features as of 23 August 2026 and are provided for information. No affiliation or endorsement is implied or claimed.</p>
 </footer>
 <script src="share.js" defer></script>

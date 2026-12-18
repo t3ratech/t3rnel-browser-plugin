@@ -407,4 +407,4 @@ This keeps token budgets predictable and prevents context pollution.
 
 ## License
 
-T3rnel is proprietary software owned by T3raTech Solutions (Pvt) Ltd. Permissive upstream code is attributed through `NOTICE` and `third_party/LICENSES/` when vendored.
+T3rnel is proprietary software owned by Teratech Solutions (Pvt) Ltd. Permissive upstream code is attributed through `NOTICE` and `third_party/LICENSES/` when vendored.

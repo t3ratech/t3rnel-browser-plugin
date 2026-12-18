@@ -73,10 +73,13 @@ checkouts are deleted after 90 days.
 
 The extension requests the minimum at install — `activeTab`, `alarms`, `debugger`,
 `downloads`, `identity`, `nativeMessaging`, `notifications`, `scripting`, `sidePanel`,
-`storage`, `tabs`, and loopback host access only. (`identity` is used only to open the
+`storage`, `tabs`, `unlimitedStorage`, and loopback host access only. (`identity` is used only to open the
 sign-in provider's page and receive its redirect; it gives no access to your browser
 profile and adds no install warning. `nativeMessaging` remains only for Session Bridge
-installs that predate the WebSocket transport and is scheduled for removal.) Everything else —
+installs that predate the WebSocket transport and is scheduled for removal. `unlimitedStorage`
+only stops the browser from deleting the extension's own local data — your sign-in and licence
+state — when the computer is low on disk space; it adds no install warning, reads nothing and
+sends nothing.) Everything else —
 site access, history, bookmarks, browsing-data clearing — is requested at the moment
 you first use the feature that needs it, with an explanation. Declining is safe: the
 feature reports what it needed, and everything else keeps working.
