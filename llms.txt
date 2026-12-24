@@ -9,7 +9,7 @@
 ## Docs
 
 - [Manual](https://browser.t3ratech.co.zw/manual.html): install, bridge setup, tool-by-tool reference
-- [Tools](https://browser.t3ratech.co.zw/tools.html): the 97-tool surface
+- [Tools](https://browser.t3ratech.co.zw/tools.html): the 107-tool surface
 - [Skills](https://browser.t3ratech.co.zw/skills.html): agent skill recipes over the tools
 - [Compare](https://browser.t3ratech.co.zw/compare.html): vs. Playwright/Puppeteer-style drivers
 
@@ -18,6 +18,14 @@
 Extension from the user's browser store (links on products.html); the bridge
 is one `npx` away. First connect auto-approves by default; Settings can arm a
 pairing gate and an LLM firewall that denies tools by policy.
+
+## Price
+
+Browser control is free, unlimited and needs no account. The extension's own tools
+give three free uses a month on a free account. Basic is $29.99 a month, removes the
+limit, covers up to five signed-in browsers and includes every browser tool. The same
+plan unlocks the same tier in T3rnel Power Testing and T3rnel Connectors. Current
+prices: https://browser.t3ratech.co.zw/pricing.html
 
 ## Answers and guides
 

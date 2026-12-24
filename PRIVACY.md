@@ -1,6 +1,6 @@
 # Privacy Policy — T3rnel Browser
 
-*Last updated 7 November 2026. Published at https://browser.t3ratech.co.zw/privacy.html*
+*Last updated 23 December 2026. Published at https://browser.t3ratech.co.zw/privacy.html*
 
 ## The short version
 
@@ -32,21 +32,23 @@ Your content — pages, captures, recordings, vault entries, settings — is nev
 
 These situations, each part of signing in, of your account, of a purchase or licence you started, initiated by you, or read-only:
 
+The service named below is the one version 1.5.0 and later use. Versions up to 1.4.1 send the same requests to `t3rnel-wavepay-production.t3ratech.workers.dev`, our earlier address for the same service.
+
 | Situation | Where it goes | What is sent |
 |---|---|---|
-| Signing in | `t3rnel-wavepay-production.t3ratech.workers.dev`, and the sign-in provider's own page | The method you chose. The provider's page opens in a browser-controlled window; the provider gives the service a one-time authorisation code, the service reads your verified email from the provider, and sends back your account, plan and seat. The extension never sees your provider password or token. A public key identifying this browser, and a label such as "Chrome on Linux", are filed as your seat. |
-| Keeping your account current | `t3rnel-wavepay-production.t3ratech.workers.dev` | A signature from this browser's key, about every six hours while the browser is open. Signing out, or being signed out from another browser, releases the seat. |
-| Counting a free use | `t3rnel-wavepay-production.t3ratech.workers.dev` | On a Free account, the name of the tool and a signature from this browser's key, once per call of a free tool. A Pro tool is refused before anything is counted. The service keeps the monthly count, so reinstalling does not reset it. A Pro account is not counted. |
-| Activating a Pro licence | `t3rnel-wavepay-production.t3ratech.workers.dev` | Your licence key and a public key identifying the installation. Once, when you activate. After activation your licence is verified offline. |
-| Buying Pro | `t3rnel-wavepay-production.t3ratech.workers.dev`, then PayNow or PayPal | The email address your licence key goes to and the payment method you chose — only when you press Pay. The payment itself happens on PayNow's or PayPal's own page. |
-| Collecting your licence after you pay | `t3rnel-wavepay-production.t3ratech.workers.dev` | A one-time collection code created when you pressed Pay. The extension asks for your key until it arrives — when you return from paying, when the browser starts, and once a minute while the purchase is pending — and stops once it has the key or the checkout expires (24 hours). |
-| Keeping an activated licence current | `t3rnel-wavepay-production.t3ratech.workers.dev` | A signature from your installation's key, no more than twice a day and only when fewer than seven days of the current entitlement remain. Between renewals your licence is verified offline. |
-| Showing prices and the payment methods on offer | `t3rnel-wavepay-production.t3ratech.workers.dev` | Read-only requests for the current price and the list of available payment methods when a panel, the popup or the setup page opens. Nothing about you or your browsing is sent. |
+| Signing in | `t3rnel-wavepay-v3.t3ratech.workers.dev`, and the sign-in provider's own page | The method you chose. The provider's page opens in a browser-controlled window; the provider gives the service a one-time authorisation code, the service reads your verified email from the provider, and sends back your account, plan and seat. The extension never sees your provider password or token. A public key identifying this browser, and a label such as "Chrome on Linux", are filed as your seat. |
+| Keeping your account current | `t3rnel-wavepay-v3.t3ratech.workers.dev` | A signature from this browser's key, about every six hours while the browser is open. Signing out, or being signed out from another browser, releases the seat. |
+| Counting a free use | `t3rnel-wavepay-v3.t3ratech.workers.dev` | On a Free account, the name of the tool and a signature from this browser's key, once per call of a free tool. A Pro tool is refused before anything is counted. The service keeps the monthly count, so reinstalling does not reset it. A Pro account is not counted. |
+| Activating a Pro licence | `t3rnel-wavepay-v3.t3ratech.workers.dev` | Your licence key and a public key identifying the installation. Once, when you activate. After activation your licence is verified offline. |
+| Buying Pro | `t3rnel-wavepay-v3.t3ratech.workers.dev`, then PayNow or PayPal | The email address your licence key goes to and the payment method you chose — only when you press Pay. The payment itself happens on PayNow's or PayPal's own page. |
+| Collecting your licence after you pay | `t3rnel-wavepay-v3.t3ratech.workers.dev` | A one-time collection code created when you pressed Pay. The extension asks for your key until it arrives — when you return from paying, when the browser starts, and once a minute while the purchase is pending — and stops once it has the key or the checkout expires (24 hours). |
+| Keeping an activated licence current | `t3rnel-wavepay-v3.t3ratech.workers.dev` | A signature from your installation's key, no more than twice a day and only when fewer than seven days of the current entitlement remain. Between renewals your licence is verified offline. |
+| Showing prices and the payment methods on offer | `t3rnel-wavepay-v3.t3ratech.workers.dev` | Read-only requests for the current price and the list of available payment methods when a panel, the popup or the setup page opens. Nothing about you or your browsing is sent. |
 | Checking links on a page | The links on the page you asked to check | An HTTP HEAD request. Only when you run the link checker. |
 | Optional AI analysis | The endpoint you configured | The page data for that request, with your own API key. Off unless you turn it on and supply a key. |
 | Finding a local MCP bridge | `127.0.0.1`, ports 17311–17318, on your own machine | A request to the bridge's local health endpoint. It never leaves your device. |
 | Newsletter signup | Your own mail client | A `mailto:` compose window to our address — the extension sends nothing itself. |
-| Usage events | `t3rnel-wavepay-production.t3ratech.workers.dev`, which forwards to Google Analytics 4 | One event per tool use and per button press: the name of the tool or control (`quick:fullpage`, `section:settings`), where it was used, how it ended, how long it took, the extension version, the browser, your plan, and an opaque account id so one person's browsers read as one. Never page content, a page address, a tool argument, anything typed into a field, or your email address; the service drops any value that looks like an address or a long number. On Chromium browsers this is part of the product and has no switch. On Firefox it is sent only after you grant Firefox's technical-and-interaction data permission. |
+| Usage events | `t3rnel-wavepay-v3.t3ratech.workers.dev`, which forwards to Google Analytics 4 | One event per tool use and per button press: the name of the tool or control (`quick:fullpage`, `section:settings`), where it was used, how it ended, how long it took, the extension version, the browser, your plan, and an opaque account id so one person's browsers read as one. Never page content, a page address, a tool argument, anything typed into a field, or your email address; the service drops any value that looks like an address or a long number. On Chromium browsers this is part of the product and has no switch. On Firefox it is sent only after you grant Firefox's technical-and-interaction data permission. |
 
 That is the complete list. The inspection and automation features — CSS, screenshots,
 Markdown, network and console capture, DOM snapshots, agent tools — send nothing from the

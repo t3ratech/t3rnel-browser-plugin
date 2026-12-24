@@ -63,16 +63,22 @@
   <h1>Changelog</h1>
 
   <article class="release">
-    <h2>1.4.2 <span class="date">20 November 2026</span> <span class="tag">current</span></h2>
-
-    <h3>Added</h3>
-    <ul>
-      <li><strong><code>unlimitedStorage</code> permission, to stop Pro logging you out after a restart.</strong> Your licence and account seat are bound to a device key kept in the browser's IndexedDB. Without this permission that database is ordinary evictable storage; when the disk runs low Chrome can delete it, the extension makes a new key, the account service has no seat for it and answers "not signed in", and the extension signs itself out and drops the entitlement. This was the cause of the repeated "logged out of Pro after a reboot" reports: the entitlement and account records were deleted together three times in nine days while the rest of the extension's storage survived. Chrome shows no install warning for this permission, so the update does not disable the extension for existing users. It reads nothing and sends nothing. To confirm it works, check that <code>navigator.storage.persisted()</code> and the stored device key survive a low-disk restart over the following weeks; the cause is the best fit to the evidence, not an observed eviction.</li>
-    </ul>
+    <h2>1.5.1 <span class="date">24 December 2026</span> <span class="tag">current</span></h2>
 
     <h3>Fixed</h3>
     <ul>
-      <li><strong><code>browser_evaluate</code> reports your snippet's own exception.</strong> A snippet that threw was retried through <code>chrome.scripting</code>, which strict-CSP pages (Reddit, GitHub) refuse, so a plain <code>null.foo</code> came back as "Evaluating a string as JavaScript violates the Content Security Policy", and each failure also detached a healthy debugger session. The exception is now returned as itself, the snippet is not run twice, and the debugger stays attached.</li>
+      <li><strong>Pro costs $29.99 a month, not $149.99.</strong> The extension sold the price list's Pro plan. Basic already includes every browser tool, so that is the plan it now quotes and sells. A price remembered from the other plan is dropped.</li>
+      <li><strong>"One payment" is gone from the payment screens</strong> in all 24 languages. Pro is a monthly plan.</li>
+    </ul>
+
+    <h3>Added</h3>
+    <ul>
+      <li><strong>The payment screens say what else the plan opens.</strong> One plan also unlocks Basic in T3rnel Power Testing and T3rnel Connectors, when you sign in with the same account. It works the other way too: a plan bought for either of them turns on Pro here.</li>
+    </ul>
+
+    <h3>Store listing</h3>
+    <ul>
+      <li>New summary and description in every language, written from one source per language (<code>store-listing/source</code>). Each store gets its own text: Edge names no other browser, and Firefox says which tools do not work there.</li>
     </ul>
   </article>
 
@@ -120,7 +126,7 @@
 
     <h3>Added</h3>
     <ul>
-      <li>MCP Session Bridge: a free MCP server that exposes all 108 MCP tools over stdio. Install with <code>npm install -g @t3ratech/mcp-session-bridge</code>.</li>
+      <li>MCP Session Bridge: a free MCP server that exposes all 109 MCP tools over stdio. Install with <code>npm install -g @t3ratech/mcp-session-bridge</code>.</li>
       <li>PayPal as a payment option at checkout, alongside PayNow.</li>
       <li>Color picker with eyedropper, palette and history — copy any colour as hex, <code>rgb()</code>, <code>hsl()</code> or a ready <code>--custom-property</code>.</li>
       <li>Clear cache and hard-reload tools for the current origin.</li>
@@ -158,7 +164,7 @@
 </section>
 </main>
 <footer class="site">
-  <p><strong>T3rnel Browser 1.4.2</strong> — 107 tools, one extension, your pages stay on your machine.</p>
+  <p><strong>T3rnel Browser 1.5.1</strong> — 107 tools, one extension, your pages stay on your machine.</p>
   <p class="share"><button data-share type="button">Share…</button>
     <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fchangelog.html&text=Changelog%20%E2%80%94%20T3rnel%20Browser" rel="noopener">X</a> ·
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fchangelog.html" rel="noopener">Facebook</a> ·
