@@ -109,5 +109,8 @@ nav.crumbs{font-size:13px;color:var(--muted);margin:0 0 12px}
 nav.crumbs a{color:var(--accent)}
 footer.site{border-top:1px solid var(--line);padding:28px 24px 48px;color:var(--muted);
   max-width:1080px;margin:0 auto;font-size:14px}
-footer.site a{color:var(--muted)}
+/* At least 24px each way, so a finger can hit them (ISSUE-932). */
+footer.site a{color:var(--muted);display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}
+/* A wide table scrolls by itself instead of widening the page (ISSUE-930). */
+@media (max-width:600px){ table{display:block;overflow-x:auto} }
 @media (max-width:620px){ header.site{position:static} .compare{min-width:640px} }
