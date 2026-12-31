@@ -44,6 +44,8 @@ prices: https://browser.t3ratech.co.zw/pricing.html
 - [How an AI agent uses CSS inspection](https://browser.t3ratech.co.zw/how-ai-agents-use-css-inspection.html)
 - [How an AI agent uses Full-page screenshots](https://browser.t3ratech.co.zw/how-ai-agents-use-full-page-screenshots.html)
 - [How an AI agent uses Markdown viewer](https://browser.t3ratech.co.zw/how-ai-agents-use-markdown-viewer.html)
+- [How an AI agent uses WebMCP](https://browser.t3ratech.co.zw/how-ai-agents-use-webmcp.html)
+- [How an AI agent uses Testing and debugging](https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html)
 - [How an AI agent uses Page audit and link checking](https://browser.t3ratech.co.zw/how-ai-agents-use-page-audit-and-link-checking.html)
 - [How an AI agent uses Record, replay and code export](https://browser.t3ratech.co.zw/how-ai-agents-use-record-replay-and-code-export.html)
 - [How an AI agent uses Agent safety](https://browser.t3ratech.co.zw/how-ai-agents-use-agent-safety.html)

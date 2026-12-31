@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features — T3rnel Browser (107 tools)</title>
+<title>Features — T3rnel Browser (115 tools)</title>
 <meta name="description" content="Full feature reference: CSS inspection, color picker, full-page screenshots, Markdown viewer, React debugging, page audit, code export, form filling and clearing, cache clearing, agent safety and the encrypted vault.">
 <meta name="keywords" content="CSS inspector features, color picker chrome, full page screenshot extension, markdown viewer chrome, react debugging, form filler, form clearer, clear form automatically, cache clear, playwright export, cypress export, prompt injection, DOM compression, delta snapshots, Claude Code/Desktop, Cursor, VS Code, Windsurf, Antigravity, IntelliJ, Codex, Grok Build, Kimi Code/Desktop, JCode, Cline, OpenCode, Continue.dev, KiloCode, Roo Code, Aider, OpenClaw, Hermes, OpenFang">
 <link rel="canonical" href="https://browser.t3ratech.co.zw/features.html">
@@ -17,7 +17,7 @@
 <link rel="alternate" hreflang="x-default" href="https://browser.t3ratech.co.zw/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="T3rnel Browser">
-<meta property="og:title" content="Features — T3rnel Browser (107 tools)">
+<meta property="og:title" content="Features — T3rnel Browser (115 tools)">
 <meta property="og:description" content="Full feature reference: CSS inspection, color picker, full-page screenshots, Markdown viewer, React debugging, page audit, code export, form filling and clearing, cache clearing, agent safety and the encrypted vault.">
 <meta property="og:url" content="https://browser.t3ratech.co.zw/features.html">
 <!--
@@ -30,9 +30,9 @@
 <meta property="og:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 107 tools for CSS, capture and audits built in.">
+<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 115 tools for CSS, capture and audits built in.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Features — T3rnel Browser (107 tools)">
+<meta name="twitter:title" content="Features — T3rnel Browser (115 tools)">
 <meta name="twitter:description" content="Full feature reference: CSS inspection, color picker, full-page screenshots, Markdown viewer, React debugging, page audit, code export, form filling and clearing, cache clearing, agent safety and the encrypted vault.">
 <meta name="twitter:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
@@ -61,7 +61,7 @@
 
 <section>
   <h1>Features</h1>
-  <p class="lead">Every feature area, 107 tools. Everything below is in the shipped build.</p>
+  <p class="lead">Every feature area, 115 tools. Everything below is in the shipped build.</p>
   
 <article class="feature" id="css">
   <h3>CSS inspection</h3>
@@ -72,7 +72,7 @@
 <article class="feature" id="screenshots">
   <h3>Full-page screenshots</h3>
   <p class="lead">One click, the whole page, stitched — and it handles the real web rather than the ideal one.</p>
-  <ul><li>Snapshots the scroll position first and restores it at the end, including when the capture fails part-way.</li><li>Injects a capture stylesheet that disables animations and transitions, so frames are stable rather than smeared.</li><li>Detects fixed and sticky elements by computed position and hides all but their first-viewport occurrence, so a sticky header appears once instead of every 800 pixels.</li><li>Pre-scrolls the full height to trigger lazy loading and <code>IntersectionObserver</code> content, then returns to the top.</li><li>Dismisses cookie banners and overlay modals heuristically, with an undo so nothing you wanted captured disappears silently.</li><li>Captures at <code>devicePixelRatio</code> through a token-bucket limiter that stays inside Chrome's <code>captureVisibleTab</code> rate limit, then stitches on an <code>OffscreenCanvas</code>.</li><li>Annotate, crop, and export as PNG, JPG, WebP or paginated PDF.</li></ul>
+  <ul><li>Snapshots the scroll position first and restores it at the end, including when the capture fails part-way.</li><li>Injects a capture stylesheet that disables animations and transitions, so frames are stable rather than smeared.</li><li>Detects fixed and sticky elements by computed position and hides all but their first-viewport occurrence, so a sticky header appears once instead of every 800 pixels.</li><li>Pre-scrolls the full height to trigger lazy loading and <code>IntersectionObserver</code> content, then returns to the top.</li><li>Dismisses cookie banners and overlay modals heuristically, with an undo so nothing you wanted captured disappears silently.</li><li>Captures at <code>devicePixelRatio</code> through a token-bucket limiter that stays inside Chrome's <code>captureVisibleTab</code> rate limit, then stitches on an <code>OffscreenCanvas</code>.</li><li>Annotate, crop, and export as PNG, JPG, WebP or paginated PDF.</li><li><strong>Whole WhatsApp Web chats.</strong> Full page on an open chat captures only the conversation, loading older messages as it goes, so the chat list and message box are not repeated down the image. A very long chat keeps the newest part.</li></ul>
   <p class="tools"><span>Tools</span> <code>browser_fullpage_capture</code> <code>browser_screenshot_annotate</code> <code>browser_screenshot_crop</code> <code>browser_screenshot_export</code> <code>browser_screenshot_history</code></p>
 </article>
 <article class="feature" id="markdown">
@@ -80,6 +80,18 @@
   <p class="lead">Read <code>.md</code> files as documents, including the ones your agent just wrote.</p>
   <ul><li>GitHub Flavored Markdown: tables, task lists, footnotes, strikethrough, autolinks.</li><li>Mermaid diagrams and LaTeX math rendered inline.</li><li>Sticky auto-generated table of contents with scroll-spy; light, dark and sepia themes.</li><li>Side-by-side diff between two Markdown documents.</li><li>Renders straight from the clipboard, which is the fastest way to read assistant output.</li><li>Sanitises strictly. Markdown is untrusted input, and a viewer with a scripting hole inside an extension is a serious problem — scripts, event-handler attributes and <code>javascript:</code> URLs are removed, and a payload corpus in the test suite proves it.</li></ul>
   <p class="tools"><span>Tools</span> <code>browser_md_view</code> <code>browser_md_diff</code></p>
+</article>
+<article class="feature" id="webmcp">
+  <h3>WebMCP</h3>
+  <p class="lead">When a page offers its own tools to AI agents, your agent can use them instead of guessing at buttons.</p>
+  <ul><li>WebMCP is a new web standard: a page registers named tools with a description and an input schema on <code>document.modelContext</code>.</li><li><code>browser_webmcp_list</code> lists what the current page offers and <code>browser_webmcp_call</code> runs one. A page or browser without WebMCP says so.</li><li>A WebMCP tool is code the page wrote, so it is classed as changing the page: with approvals on, it waits for yours.</li></ul>
+  <p class="tools"><span>Tools</span> <code>browser_webmcp_list</code> <code>browser_webmcp_call</code></p>
+</article>
+<article class="feature" id="testing">
+  <h3>Testing and debugging</h3>
+  <p class="lead">Set up the conditions a bug needs, then measure what the page did.</p>
+  <ul><li>Block, delay or fake a request with URL patterns, and see which rules matched.</li><li>Set the time zone and language of a tab, and zoom it so the layout reflows.</li><li>Read cookies (never the values of HttpOnly ones) and site storage, with credential-like values hidden.</li><li>List a page's colours, fonts and spacing as CSS variables, and report its load and layout-shift figures.</li><li>Record a tab while it changes into a page that plays back, and export the network log as a HAR file.</li><li>Blocking, locale, cookies, recording and HAR use the browser's debugger, so Firefox does not have them.</li></ul>
+  <p class="tools"><span>Tools</span> <code>browser_intercept</code> <code>browser_set_locale</code> <code>browser_set_zoom</code> <code>browser_get_cookies</code> <code>browser_storage_inspect</code> <code>browser_design_tokens</code> <code>browser_web_vitals</code> <code>browser_screencast_start</code> <code>browser_screencast_stop</code> <code>browser_network_list</code></p>
 </article>
 <article class="feature" id="audit">
   <h3>Page audit and link checking</h3>
@@ -132,12 +144,12 @@
 </section>
 </main>
 <footer class="site">
-  <p><strong>T3rnel Browser 1.5.1</strong> — 107 tools, one extension, your pages stay on your machine.</p>
+  <p><strong>T3rnel Browser 1.6.0</strong> — 115 tools, one extension, your pages stay on your machine.</p>
   <p class="share"><button data-share type="button">Share…</button>
-    <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Ffeatures.html&text=Features%20%E2%80%94%20T3rnel%20Browser%20(107%20tools)" rel="noopener">X</a> ·
+    <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Ffeatures.html&text=Features%20%E2%80%94%20T3rnel%20Browser%20(115%20tools)" rel="noopener">X</a> ·
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Ffeatures.html" rel="noopener">Facebook</a> ·
     <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Ffeatures.html" rel="noopener">LinkedIn</a> ·
-    <a href="https://wa.me/?text=Features%20%E2%80%94%20T3rnel%20Browser%20(107%20tools)%20https%3A%2F%2Fbrowser.t3ratech.co.zw%2Ffeatures.html" rel="noopener">WhatsApp</a>
+    <a href="https://wa.me/?text=Features%20%E2%80%94%20T3rnel%20Browser%20(115%20tools)%20https%3A%2F%2Fbrowser.t3ratech.co.zw%2Ffeatures.html" rel="noopener">WhatsApp</a>
   </p>
   <p><a href="https://chromewebstore.google.com/detail/egpckhdpkoeimoekciejbmbbcackhdmd">Chrome Web Store</a> · <a href="https://addons.mozilla.org/en-US/firefox/addon/t3rnel-browser/">Firefox Add-ons</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/t3rnel-browser/dnplmolfblplbeclnglmjamppekpbcjo">Edge Add-ons</a> · <a href="https://addons.opera.com/en/extensions/details/t3rnel-browser/">Opera Add-ons</a> · <a href="changelog.html">Changelog</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="about.html">About</a> · <a href="mailto:t3rnel@agentmail.to">Report an issue</a></p>
   <nav class="social" aria-label="T3raTech elsewhere"><a href="https://t3ratech.co.zw" rel="me noopener">Website</a> · <a href="https://github.com/t3ratech" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/company/144492015" rel="me noopener">LinkedIn</a> · <a href="https://x.com/t3ratech" rel="me noopener">X</a> · <a href="https://www.facebook.com/t3ratech" rel="me noopener">Facebook</a> · <a href="https://t3rnel.gumroad.com" rel="me noopener">Gumroad</a></nav>

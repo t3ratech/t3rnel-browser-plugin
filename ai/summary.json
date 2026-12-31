@@ -1,8 +1,8 @@
 {
   "name": "T3rnel Browser",
   "url": "https://browser.t3ratech.co.zw",
-  "version": "1.5.1",
-  "description": "T3rnel Browser is a browser extension that gives you DevTools-style tools — CSS inspection, full-page capture, a Markdown viewer, accessibility audits, network and console capture — and exposes 107 of them to your AI agent over MCP, against the tabs you are already signed into.",
+  "version": "1.6.0",
+  "description": "T3rnel Browser is a browser extension that gives you DevTools-style tools — CSS inspection, full-page capture, a Markdown viewer, accessibility audits, network and console capture — and exposes 115 of them to your AI agent over MCP, against the tabs you are already signed into.",
   "publisher": {
     "name": "Teratech Solutions (Pvt) Ltd",
     "url": "https://t3ratech.co.zw",
@@ -16,11 +16,11 @@
     ]
   },
   "tools": {
-    "published": 107,
+    "published": 115,
     "risk": {
-      "low": 64,
-      "medium": 25,
-      "high": 16,
+      "low": 66,
+      "medium": 28,
+      "high": 19,
       "conditional": 2
     },
     "pro": 30

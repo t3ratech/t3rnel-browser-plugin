@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 107 tools for CSS, capture and audits built in.">
+<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 115 tools for CSS, capture and audits built in.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How an AI agent uses Clear cache and hard reload — T3rnel Browser">
 <meta name="twitter:description" content="Clear the cache for the current origin and hard-reload the page without digging through DevTools.">
@@ -66,14 +66,14 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Overview</a> › <a href="guides.html">Guides</a> › <span aria-current="page">Clear cache and hard reload</span></nav>
 <h1>How an AI agent uses Clear cache and hard reload</h1>
 <p class="lead" data-answer>Clear the cache for the current origin and hard-reload the page without digging through DevTools.</p>
-<p class="fine">Updated <time datetime="2026-10-09">2026-10-09</time> · T3rnel Browser 1.5.1</p>
+<p class="fine">Updated <time datetime="2026-10-09">2026-10-09</time> · T3rnel Browser 1.6.0</p>
 <h2>What the agent can do</h2>
 <ul><li>Clear cache, cookies and site data for the current origin, or just reload with cache disabled.</li><li>Useful when a stale asset, sticky service worker or cached 301 is making the page behave differently from reality.</li></ul>
 <h2>The tools</h2>
 <table class="compare"><thead><tr><th>Tool</th><th>Risk</th><th>Tier</th></tr></thead><tbody><tr><th scope="row"><code>browser_cache_clear</code></th><td>high</td><td>Free</td></tr><tr><th scope="row"><code>browser_hard_reload</code></th><td>low or high, by arguments</td><td>Free</td></tr></tbody></table>
 <h2>Calling it over MCP</h2>
 <pre><code>{ "method": "tools/call", "params": { "name": "browser_cache_clear", "arguments": {} } }</code></pre>
-<p class="fine">Connect a client first: <a href="manual.html">add the MCP Session Bridge</a>. The extension then exposes 107 tools against your signed-in tabs.</p>
+<p class="fine">Connect a client first: <a href="manual.html">add the MCP Session Bridge</a>. The extension then exposes 115 tools against your signed-in tabs.</p>
 <h2>Questions</h2>
 <h3>Which tools does Clear cache and hard reload use?</h3>
 <p>browser_cache_clear, browser_hard_reload.</p>
@@ -86,7 +86,7 @@
 </section>
 </main>
 <footer class="site">
-  <p><strong>T3rnel Browser 1.5.1</strong> — 107 tools, one extension, your pages stay on your machine.</p>
+  <p><strong>T3rnel Browser 1.6.0</strong> — 115 tools, one extension, your pages stay on your machine.</p>
   <p class="share"><button data-share type="button">Share…</button>
     <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-clear-cache-and-hard-reload.html&text=How%20an%20AI%20agent%20uses%20Clear%20cache%20and%20hard%20reload%20%E2%80%94%20T3rnel%20Browser" rel="noopener">X</a> ·
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-clear-cache-and-hard-reload.html" rel="noopener">Facebook</a> ·

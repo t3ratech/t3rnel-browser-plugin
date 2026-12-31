@@ -1,6 +1,6 @@
 {
   "name": "T3rnel MCP Session Bridge",
-  "description": "Lets an AI agent use the browser its user is already signed into: 109 tools with the T3rnel Browser extension, 27 without it. Runs on the user's computer.",
+  "description": "Lets an AI agent use the browser its user is already signed into: 117 tools with the T3rnel Browser extension, 27 without it. Runs on the user's computer.",
   "homepage": "https://browser.t3ratech.co.zw/",
   "documentation": "https://browser.t3ratech.co.zw/manual.html",
   "mcp": {

@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 107 tools for CSS, capture and audits built in.">
+<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 115 tools for CSS, capture and audits built in.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How an AI agent uses Record, replay and code export — T3rnel Browser">
 <meta name="twitter:description" content="Click through a flow once. Get a maintainable test that runs in your CI without this extension.">
@@ -66,14 +66,14 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Overview</a> › <a href="guides.html">Guides</a> › <span aria-current="page">Record, replay and code export</span></nav>
 <h1>How an AI agent uses Record, replay and code export</h1>
 <p class="lead" data-answer>Click through a flow once. Get a maintainable test that runs in your CI without this extension.</p>
-<p class="fine">Updated <time datetime="2026-10-09">2026-10-09</time> · T3rnel Browser 1.5.1</p>
+<p class="fine">Updated <time datetime="2026-10-09">2026-10-09</time> · T3rnel Browser 1.6.0</p>
 <h2>What the agent can do</h2>
 <ul><li>Generates ranked candidate selectors per element: <code>data-testid</code> beats <code>id</code> beats ARIA role plus accessible name beats a CSS path.</li><li>Scores each candidate for fragility — depth, index-dependence, hash-like class names — and warns inline when the best available option is brittle. That warning is the difference between a suite that survives a refactor and one that does not.</li><li>Exports to Playwright, Puppeteer, Cypress and Selenium.</li><li>Generated code waits on conditions. It never sleeps for a guessed number of milliseconds, and a test asserts that no <code>waitForTimeout</code> appears in the output.</li></ul>
 <h2>The tools</h2>
 <table class="compare"><thead><tr><th>Tool</th><th>Risk</th><th>Tier</th></tr></thead><tbody><tr><th scope="row"><code>browser_record_start</code></th><td>low</td><td>Free</td></tr><tr><th scope="row"><code>browser_record_stop</code></th><td>low</td><td>Free</td></tr><tr><th scope="row"><code>browser_record_list</code></th><td>low</td><td>Free</td></tr><tr><th scope="row"><code>browser_record_events</code></th><td>low</td><td>Free</td></tr><tr><th scope="row"><code>browser_record_replay</code></th><td>high</td><td>Free</td></tr><tr><th scope="row"><code>browser_codegen_start</code></th><td>medium</td><td>Pro</td></tr><tr><th scope="row"><code>browser_codegen_stop</code></th><td>medium</td><td>Pro</td></tr><tr><th scope="row"><code>browser_codegen_export</code></th><td>low</td><td>Pro</td></tr><tr><th scope="row"><code>browser_codegen_status</code></th><td>low</td><td>Pro</td></tr></tbody></table>
 <h2>Calling it over MCP</h2>
 <pre><code>{ "method": "tools/call", "params": { "name": "browser_record_start", "arguments": {} } }</code></pre>
-<p class="fine">Connect a client first: <a href="manual.html">add the MCP Session Bridge</a>. The extension then exposes 107 tools against your signed-in tabs.</p>
+<p class="fine">Connect a client first: <a href="manual.html">add the MCP Session Bridge</a>. The extension then exposes 115 tools against your signed-in tabs.</p>
 <h2>Questions</h2>
 <h3>Which tools does Record, replay and code export use?</h3>
 <p>browser_record_start, browser_record_stop, browser_record_list, browser_record_events, browser_record_replay, browser_codegen_start, browser_codegen_stop, browser_codegen_export, browser_codegen_status.</p>
@@ -86,7 +86,7 @@
 </section>
 </main>
 <footer class="site">
-  <p><strong>T3rnel Browser 1.5.1</strong> — 107 tools, one extension, your pages stay on your machine.</p>
+  <p><strong>T3rnel Browser 1.6.0</strong> — 115 tools, one extension, your pages stay on your machine.</p>
   <p class="share"><button data-share type="button">Share…</button>
     <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-record-replay-and-code-export.html&text=How%20an%20AI%20agent%20uses%20Record%2C%20replay%20and%20code%20export%20%E2%80%94%20T3rnel%20Browser" rel="noopener">X</a> ·
     <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-record-replay-and-code-export.html" rel="noopener">Facebook</a> ·

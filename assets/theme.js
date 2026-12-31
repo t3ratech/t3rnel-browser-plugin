@@ -14,12 +14,12 @@
     apply(c);
   });
   apply(saved());
-})();
 
-/* Counts clicks through to a browser store, the last step this site can see. */
-document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest("a[href]");
-  if (!a || typeof window.gtag !== "function") return;
-  if (!/^(chromewebstore\.google\.com|addons\.mozilla\.org|microsoftedge\.microsoft\.com|addons\.opera\.com)$/.test(a.hostname)) return;
-  window.gtag("event", "store_click", { link_domain: a.hostname, transport_type: "beacon" });
-}, true);
+  /* Counts clicks through to a browser store, the last step this site can see. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || typeof window.gtag !== "function") return;
+    if (!/^(chromewebstore\.google\.com|addons\.mozilla\.org|microsoftedge\.microsoft\.com|addons\.opera\.com)$/.test(a.hostname)) return;
+    window.gtag("event", "store_click", { link_domain: a.hostname, transport_type: "beacon" });
+  }, true);
+})();

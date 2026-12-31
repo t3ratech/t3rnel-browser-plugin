@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an AI agent uses Testing and debugging — T3rnel Browser</title>
+<meta name="description" content="Set up the conditions a bug needs, then measure what the page did.">
+<meta name="keywords" content="testing and debugging mcp, testing and debugging ai agent, t3rnel browser testing">
+<link rel="canonical" href="https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html">
+<!--
+  The site has exactly one language and one region. Declaring that explicitly, with a
+  matching x-default, is what stops a crawler guessing at regional variants that do not
+  exist; a self-referential hreflang is valid and is the correct form for a single-locale
+  site. It must agree with the canonical above or both are ignored.
+-->
+<link rel="alternate" hreflang="en" href="https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html">
+<link rel="alternate" hreflang="x-default" href="https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="T3rnel Browser">
+<meta property="og:title" content="How an AI agent uses Testing and debugging — T3rnel Browser">
+<meta property="og:description" content="Set up the conditions a bug needs, then measure what the page did.">
+<meta property="og:url" content="https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html">
+<!--
+  Without og:image a shared link renders as a bare line of text. Every social platform
+  and every chat client reads this tag, and an absolute URL is required: a relative path
+  resolves against the crawler, not against the page, so it silently fetches nothing.
+  1200x630 is Facebook's recommended ratio and what summary_large_image expects; other
+  sizes get cropped differently by each network.
+-->
+<meta property="og:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="T3rnel Browser — your AI, already signed in. It drives the browser you already use, with 115 tools for CSS, capture and audits built in.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How an AI agent uses Testing and debugging — T3rnel Browser">
+<meta name="twitter:description" content="Set up the conditions a bug needs, then measure what the page did.">
+<meta name="twitter:image" content="https://browser.t3ratech.co.zw/assets/social-card.png">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){var t=null;try{t=localStorage.getItem("t3b-theme")}catch(e){}if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}})()</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧭</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How an AI agent uses Testing and debugging","description":"Set up the conditions a bug needs, then measure what the page did.","datePublished":"2026-10-09","dateModified":"2026-10-09","author":{"@type":"Organization","@id":"https://browser.t3ratech.co.zw/#organization","name":"Teratech Solutions (Pvt) Ltd","url":"https://t3ratech.co.zw","sameAs":["https://t3ratech.co.zw","https://github.com/t3ratech","https://www.linkedin.com/company/144492015","https://x.com/t3ratech","https://www.facebook.com/t3ratech","https://t3rnel.gumroad.com"]},"publisher":{"@id":"https://browser.t3ratech.co.zw/#organization"},"mainEntityOfPage":"https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://browser.t3ratech.co.zw/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://browser.t3ratech.co.zw/guides.html"},{"@type":"ListItem","position":3,"name":"Testing and debugging","item":"https://browser.t3ratech.co.zw/how-ai-agents-use-testing-and-debugging.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which tools does Testing and debugging use?","acceptedAnswer":{"@type":"Answer","text":"browser_intercept, browser_set_locale, browser_set_zoom, browser_get_cookies, browser_storage_inspect, browser_design_tokens, browser_web_vitals, browser_screencast_start, browser_screencast_stop, browser_network_list."}},{"@type":"Question","name":"Is Testing and debugging free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool listed here works on the free tier."}},{"@type":"Question","name":"Does the agent have to ask before using Testing and debugging?","acceptedAnswer":{"@type":"Answer","text":"Each tool has a risk level: browser_intercept is high; browser_set_locale is medium; browser_set_zoom is medium; browser_get_cookies is high; browser_storage_inspect is high; browser_design_tokens is low; browser_web_vitals is low; browser_screencast_start is medium; browser_screencast_stop is medium; browser_network_list is low. The approval gate is off by default and can be armed in Settings."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://browser.t3ratech.co.zw/#organization","name":"Teratech Solutions (Pvt) Ltd","url":"https://t3ratech.co.zw","sameAs":["https://t3ratech.co.zw","https://github.com/t3ratech","https://www.linkedin.com/company/144492015","https://x.com/t3ratech","https://www.facebook.com/t3ratech","https://t3rnel.gumroad.com"]}</script>
+<meta property="article:modified_time" content="2026-10-09">
+<meta property="og:updated_time" content="2026-10-09">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7WLKVW7W7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-F7WLKVW7W7",{anonymize_ip:true});</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="index.html"><span class="mark">T3</span> T3rnel Browser</a>
+  <nav aria-label="Primary"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="features.html">Features</a><a href="manual.html">Manual</a><a href="shortcuts.html">Shortcuts</a><a href="tools.html">MCP tools</a><a href="skills.html">Agent skills</a><a href="compare.html">Compare</a><a href="faq.html">FAQ</a><a href="guides.html">Guides</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy</a><a href="about.html">About</a></nav>
+  
+<select class="store-cta" onchange="if(this.value){location.href=this.value}" aria-label="Install from your browser's store">
+  <option value="" selected>Install — free</option>
+  <option value="https://chromewebstore.google.com/detail/egpckhdpkoeimoekciejbmbbcackhdmd">Chrome</option><option value="https://chromewebstore.google.com/detail/egpckhdpkoeimoekciejbmbbcackhdmd">Brave</option><option value="https://microsoftedge.microsoft.com/addons/detail/t3rnel-browser/dnplmolfblplbeclnglmjamppekpbcjo">Edge</option><option value="https://addons.opera.com/en/extensions/details/t3rnel-browser/">Opera — in review</option><option value="https://chromewebstore.google.com/detail/egpckhdpkoeimoekciejbmbbcackhdmd">Chromium</option><option value="https://addons.mozilla.org/en-US/firefox/addon/t3rnel-browser/">Firefox</option>
+</select>
+</header>
+<main id="main">
+<section>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Overview</a> › <a href="guides.html">Guides</a> › <span aria-current="page">Testing and debugging</span></nav>
+<h1>How an AI agent uses Testing and debugging</h1>
+<p class="lead" data-answer>Set up the conditions a bug needs, then measure what the page did.</p>
+<p class="fine">Updated <time datetime="2026-10-09">2026-10-09</time> · T3rnel Browser 1.6.0</p>
+<h2>What the agent can do</h2>
+<ul><li>Block, delay or fake a request with URL patterns, and see which rules matched.</li><li>Set the time zone and language of a tab, and zoom it so the layout reflows.</li><li>Read cookies (never the values of HttpOnly ones) and site storage, with credential-like values hidden.</li><li>List a page's colours, fonts and spacing as CSS variables, and report its load and layout-shift figures.</li><li>Record a tab while it changes into a page that plays back, and export the network log as a HAR file.</li><li>Blocking, locale, cookies, recording and HAR use the browser's debugger, so Firefox does not have them.</li></ul>
+<h2>The tools</h2>
+<table class="compare"><thead><tr><th>Tool</th><th>Risk</th><th>Tier</th></tr></thead><tbody><tr><th scope="row"><code>browser_intercept</code></th><td>high</td><td>Free</td></tr><tr><th scope="row"><code>browser_set_locale</code></th><td>medium</td><td>Free</td></tr><tr><th scope="row"><code>browser_set_zoom</code></th><td>medium</td><td>Free</td></tr><tr><th scope="row"><code>browser_get_cookies</code></th><td>high</td><td>Free</td></tr><tr><th scope="row"><code>browser_storage_inspect</code></th><td>high</td><td>Free</td></tr><tr><th scope="row"><code>browser_design_tokens</code></th><td>low</td><td>Free</td></tr><tr><th scope="row"><code>browser_web_vitals</code></th><td>low</td><td>Free</td></tr><tr><th scope="row"><code>browser_screencast_start</code></th><td>medium</td><td>Free</td></tr><tr><th scope="row"><code>browser_screencast_stop</code></th><td>medium</td><td>Free</td></tr><tr><th scope="row"><code>browser_network_list</code></th><td>low</td><td>Free</td></tr></tbody></table>
+<h2>Calling it over MCP</h2>
+<pre><code>{ "method": "tools/call", "params": { "name": "browser_intercept", "arguments": {} } }</code></pre>
+<p class="fine">Connect a client first: <a href="manual.html">add the MCP Session Bridge</a>. The extension then exposes 115 tools against your signed-in tabs.</p>
+<h2>Questions</h2>
+<h3>Which tools does Testing and debugging use?</h3>
+<p>browser_intercept, browser_set_locale, browser_set_zoom, browser_get_cookies, browser_storage_inspect, browser_design_tokens, browser_web_vitals, browser_screencast_start, browser_screencast_stop, browser_network_list.</p>
+<h3>Is Testing and debugging free?</h3>
+<p>Yes. Every tool listed here works on the free tier.</p>
+<h3>Does the agent have to ask before using Testing and debugging?</h3>
+<p>Each tool has a risk level: browser_intercept is high; browser_set_locale is medium; browser_set_zoom is medium; browser_get_cookies is high; browser_storage_inspect is high; browser_design_tokens is low; browser_web_vitals is low; browser_screencast_start is medium; browser_screencast_stop is medium; browser_network_list is low. The approval gate is off by default and can be armed in Settings.</p>
+<h2>Keep going</h2>
+<ul><li><a href="features.html">All features</a></li><li><a href="tools.html">Every MCP tool</a></li><li><a href="guide-agent-approval-and-risk.html">How the approval gate works</a></li><li><a href="faq.html">FAQ</a></li></ul>
+</section>
+</main>
+<footer class="site">
+  <p><strong>T3rnel Browser 1.6.0</strong> — 115 tools, one extension, your pages stay on your machine.</p>
+  <p class="share"><button data-share type="button">Share…</button>
+    <a href="https://x.com/intent/post?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-testing-and-debugging.html&text=How%20an%20AI%20agent%20uses%20Testing%20and%20debugging%20%E2%80%94%20T3rnel%20Browser" rel="noopener">X</a> ·
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-testing-and-debugging.html" rel="noopener">Facebook</a> ·
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-testing-and-debugging.html" rel="noopener">LinkedIn</a> ·
+    <a href="https://wa.me/?text=How%20an%20AI%20agent%20uses%20Testing%20and%20debugging%20%E2%80%94%20T3rnel%20Browser%20https%3A%2F%2Fbrowser.t3ratech.co.zw%2Fhow-ai-agents-use-testing-and-debugging.html" rel="noopener">WhatsApp</a>
+  </p>
+  <p><a href="https://chromewebstore.google.com/detail/egpckhdpkoeimoekciejbmbbcackhdmd">Chrome Web Store</a> · <a href="https://addons.mozilla.org/en-US/firefox/addon/t3rnel-browser/">Firefox Add-ons</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/t3rnel-browser/dnplmolfblplbeclnglmjamppekpbcjo">Edge Add-ons</a> · <a href="https://addons.opera.com/en/extensions/details/t3rnel-browser/">Opera Add-ons</a> · <a href="changelog.html">Changelog</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="about.html">About</a> · <a href="mailto:t3rnel@agentmail.to">Report an issue</a></p>
+  <nav class="social" aria-label="T3raTech elsewhere"><a href="https://t3ratech.co.zw" rel="me noopener">Website</a> · <a href="https://github.com/t3ratech" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/company/144492015" rel="me noopener">LinkedIn</a> · <a href="https://x.com/t3ratech" rel="me noopener">X</a> · <a href="https://www.facebook.com/t3ratech" rel="me noopener">Facebook</a> · <a href="https://t3rnel.gumroad.com" rel="me noopener">Gumroad</a></nav>
+  <p class="launched"><a href="https://fazier.com/launches/browser.t3ratech.co.zw" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" height="26" alt="Launched on Fazier"></a></p>
+  <div class="theme-switch"><span id="theme-label">Theme</span><div role="group" aria-labelledby="theme-label"><button type="button" data-theme-choice="system" aria-pressed="true">System</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div>
+  <p class="fine">© Teratech Solutions (Pvt) Ltd 2025. All rights reserved.</p>
+  <p class="fine">All product names and brands are property of their respective owners. Comparisons are based on publicly documented features as of 23 August 2026 and are provided for information. No affiliation or endorsement is implied or claimed.</p>
+</footer>
+<script src="share.js" defer></script>
+<script src="assets/theme.js" defer></script>
+</body>
+</html>

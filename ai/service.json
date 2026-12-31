@@ -6,7 +6,7 @@
       "kind": "mcp",
       "transport": "stdio",
       "install": "npx -y @t3ratech/mcp-session-bridge",
-      "tools": 107
+      "tools": 115
     },
     {
       "kind": "markdown",
@@ -21,9 +21,9 @@
       "all"
     ],
     "risk": {
-      "low": 64,
-      "medium": 25,
-      "high": 16,
+      "low": 66,
+      "medium": 28,
+      "high": 19,
       "conditional": 2
     }
   },
